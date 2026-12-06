@@ -1,51 +1,69 @@
-Data Quality Report
+# Data Quality Report and Project Record (facts sheet)
 
-Project: Online Retail Data Platform (Data Engineering Capstone, Group 23)
-Status: Draft in progress, last updated 4 December 2026
-Scope so far: customers explored. The other six tables are still to do.
+## 1. Findings so far
 
-1. How the data was examined
+| ID    | Table       | What was found                                              | How it was found                          | Rows | Handling         |
+|-------|-------------|-------------------------------------------------------------|-------------------------------------------|------|------------------|
+| DQ-01 | customers   | 10 customers entered twice (IDs 301-310 copy 32-39, 41, 42) | group by lower(email), compared the pairs | 20   | [decide: A or B] |
+| DQ-02 | customers   | Emails containing capital letters                           | email <> lower(email)                     | 18   | [decide]         |
+| DQ-03 | customers   | First names in all capitals                                 | first_name = upper(first_name)            | 10   | [decide]         |
+| DQ-04 | customers   | Missing email (all true nulls)                              | null and blank test                       | 15   | [decide]         |
+| DQ-05 | customers   | Missing phone                                               | null and blank test                       | 12   | [decide]         |
+| DQ-06 | addresses   | postal_code empty for every row (all null)                  | count(postal_code) = 0                    | 465  | [decide]         |
+| DQ-07 | orders      | Total of 0, no items, status completed or shipped           | left join to order_items                  | 15   | [decide]         |
+| DQ-08 | orders      | Negative total (-5500) on order 300, matches its -1 item    | total against sum of items                | 1    | [decide]         |
+| DQ-09 | order_items | Quantity of -1 (items 742, 1491, 2224, 2961, 3689)          | quantity <= 0                             | 5    | [decide]         |
+| DQ-10 | orders      | Order dates in the future, all 13 Dec 2026 04:26:23         | order_date > now()                        | 6    | [decide]         |
+| DQ-11 | orders      | Status written as completed, Completed and COMPLETE         | group by status                           | 137  | [decide]         |
+| DQ-12 | payments    | Pending payments with no reference and no paid_at           | null test, group by status                | 85   | [decide]         |
+| DQ-13 | payments    | One reference shared by 7 payments on 7 different orders    | group by ref, having count > 1            | 7    | [decide]         |
 
-The seven shop tables were copied from the source database into the staging schema of the warehouse with Airbyte (first sync completed 4 December 2026). All checks below were run on the staging copy, so the source database was only read, never changed.
+**Patterns noticed (a judgement, not a fact):** several problems fall at regular intervals (every 250th order is future-dated, every 300th order has a -1 item, every 100th order from 13 has a zero total). Order 1500 appears in both DQ-09 and DQ-10.
 
-Load verification (source row count against staging row count):
+## 2. Checks that found no problem
 
-Table	Source rows	Staging rows	Match
-customers	310	310	Yes
-orders	1,500	1,500	Yes
-order_items	3,651	3,651	Yes
-addresses, categories, payments, products	to be recorded	to be recorded	
-2. Exploration progress
-Table	Status
-customers	Done
-addresses	Not started
-categories	Not started
-products	Not started
-orders	Not started
-order_items	Not started
-payments	Not started
-3. Findings
-3.1 customers
-ID	Problem	How it was found	Rows affected	Why it matters	Proposed handling	Status
-DQ-01	Duplicate customers. 10 people appear twice. The copies (IDs 301 to 310) match the originals (IDs 32 to 39, 41 and 42) on email, phone and last name. The copy has its first name in capitals and a signup date 3 days later.	Grouped by lower(email), then compared each pair side by side	20 rows (10 pairs)	Orders are split across the two IDs: originals own 46 orders and copies own 33, so 79 orders belong to 10 real people. This distorts customer lifetime value and new versus returning counts. The copies cannot simply be deleted, because their orders would become orphaned.	Merge each copy into its original, matched on lowercased email, and repoint the copy's orders to the original ID (Option B)	Decision pending (Option A or B)
-DQ-02	Inconsistent email casing. Some emails contain capital letters.	email <> lower(email)	18	Exact matching treats A@x.com and a@x.com as different, which can hide duplicates.	Apply lower(trim(email)) in stg_customers, before the duplicate matching	Proposed
-DQ-03	First names in all capitals.	first_name = upper(first_name)	10	Inconsistent formatting. These appear to coincide with the 10 duplicate copies (to be verified).	Standardise capitalisation in stg_customers	Proposed
-DQ-04	Missing email. The values are true nulls, with no blank strings.	email is null or trim(email) = ''	15 of 310	Email cannot be used as a matching key for these customers. A not_null test on email would fail.	Keep the rows and do not add a not_null test on email. Handle them explicitly when matching duplicates.	Proposed
-DQ-05	Missing phone number.	phone is null or trim(phone) = ''	12 of 310	Incomplete contact data, not incorrect data.	Keep the rows and document the gap	Proposed
+| Area                       | Result                                                             |
+|----------------------------|--------------------------------------------------------------------|
+| IDs unique in all 7 tables | total rows equal distinct IDs in every table                       |
+| products                   | no missing or repeated SKU, no zero prices, cost never above price |
+| categories                 | 8 rows, no missing or repeated names                               |
+| Foreign keys               | 0 orphans across 7 relationships                                   |
+| order_items.discount_pct   | range 0 to 15, stored as percentages                               |
+| payments text              | payment_status and payment_method show no casing variants          |
+| addresses text             | address_type, country, state, city show no casing variants         |
 
-Checks that found no problem (customers):
+## 3. Load verification
 
-Check	Result
-customer_id is unique	310 rows and 310 distinct IDs
-first_name is complete	0 missing
-last_name is complete	0 missing or blank
-3.2 Remaining tables
+| Table       | Source    | Staging after sync 1 | Staging after sync 2 | Loaded in sync 2  |
+|-------------|-----------|----------------------|----------------------|-------------------|
+| customers   | 310       | 310                  | 310                  | 1                 |
+| addresses   | to record | 465                  | 465                  | 1                 |
+| categories  | to record | 8                    | 8                    | 8 (full refresh)  |
+| products    | to record | 48                   | 48                   | 48 (full refresh) |
+| orders      | 1500      | 1500                 | 1500                 | 10                |
+| order_items | 3651      | 3651                 | 3651                 | 15                |
+| payments    | to record | 1583                 | 1583                 | 10                |
 
-To be added as each table is explored: addresses, categories, products, orders, order_items, payments.
+Counts did not change after sync 2, so the rows loaded were updates to existing rows, or boundary rows re-read. To confirm: check `_airbyte_extracted_at` in staging.
 
-4. Summary of decisions
-Decision	Options	Chosen	Date
-How to treat duplicate customers	A: keep all rows and only fix casing. B: merge copies into the original. C: delete the copies (ruled out because 33 orders would be orphaned).	Pending	
-5. Notes
-The exploration queries are saved separately in sql/exploration_queries.sql. The five business-question queries stay in sql/analysis_queries.sql.
-The "Proposed handling" entries become final once the dbt staging models are written. At that point each one should reference the model and test that implements it.
+## 4. Process log
+
+| Date    | Step                                                            | Result                                                 |
+|---------|-----------------------------------------------------------------|--------------------------------------------------------|
+| 4 Dec   | GitHub repo, .gitignore, .env.example, pinned requirements      | Done                                                   |
+| 4 Dec   | Own Supabase warehouse with staging and analytics schemas       | Done                                                   |
+| 4 Dec   | Airbyte source, destination and connection (manual frequency)   | Done                                                   |
+| 4 Dec   | First sync                                                      | 7 tables in staging, counts match source where checked |
+| 5-6 Dec | Exploration: profiling, orphan checks, text checks, drill-downs | 13 findings (section 1)                                |
+| 6 Dec   | Second sync                                                     | Small loads on incremental tables, counts unchanged    |
+| 6 Dec   | Fact table grain chosen                                         | One row per order line                                 |
+
+## 5. Decisions and open items
+
+| Item                                                                                        | Status                         |
+|---------------------------------------------------------------------------------------------|--------------------------------|
+| Fact grain                                                                                  | Chosen: one row per order line |
+| Duplicate customers (A keep all, B merge, C delete: ruled out, 33 orders would be orphaned) | Open                           |
+| Handling for each finding in section 1                                                      | Open                           |
+| Airbyte failure demo and recovery                                                           | Not done                       |
+| dbt: sources, staging, marts, tests, seed, incremental model                                | Not started                    |
