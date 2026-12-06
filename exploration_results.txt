@@ -1,0 +1,46 @@
+ total_rows | distinct_ids 
+------------+--------------
+        310 |          310
+(1 row)
+
+    tbl    | total_rows | distinct_ids | missing_line | missing_city | missing_postal 
+-----------+------------+--------------+--------------+--------------+----------------
+ addresses |        465 |          465 |            0 |            0 |            465
+(1 row)
+
+    tbl2    | total_rows | distinct_ids | missing_name | distinct_names 
+------------+------------+--------------+--------------+----------------
+ categories |          8 |            8 |            0 |              8
+(1 row)
+
+   tbl3   | total_rows | distinct_ids | distinct_skus | missing_sku | missing_prodname | bad_price | cost_above_price 
+----------+------------+--------------+---------------+-------------+------------------+-----------+------------------
+ products |         48 |           48 |            48 |           0 |                0 |         0 |                0
+(1 row)
+
+  tbl4  | total_rows | distinct_ids | null_customer | bad_total | future_dates |          first_order          |          last_order           
+--------+------------+--------------+---------------+-----------+--------------+-------------------------------+-------------------------------
+ orders |       1500 |         1500 |             0 |        16 |            6 | 2026-01-28 08:02:32.065959+00 | 2026-12-13 04:26:23.138557+00
+(1 row)
+
+    tbl5     | total_rows | distinct_ids | bad_quantity | bad_price | bad_discount 
+-------------+------------+--------------+--------------+-----------+--------------
+ order_items |       3651 |         3651 |            5 |         0 |            0
+(1 row)
+
+   tbl6   | total_rows | distinct_ids | bad_amount | missing_ref | distinct_refs 
+----------+------------+--------------+------------+-------------+---------------
+ payments |       1583 |         1583 |          0 |          85 |          1492
+(1 row)
+
+              relationship               | orphans 
+-----------------------------------------+---------
+ addresses.customer_id -> customers      |       0
+ orders.customer_id -> customers         |       0
+ orders.shipping_address_id -> addresses |       0
+ order_items.order_id -> orders          |       0
+ order_items.product_id -> products      |       0
+ payments.order_id -> orders             |       0
+ products.category_id -> categories      |       0
+(7 rows)
+
