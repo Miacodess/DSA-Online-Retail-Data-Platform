@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: staging          # the name used inside source('staging', ...)
+    schema: staging        #real schema in my warehouse
+    tables:
+      - name: customers
+      - name: addresses
+      - name: categories
+      - name: order_items
+      - name: orders
+      - name: payments
+      - name: products
