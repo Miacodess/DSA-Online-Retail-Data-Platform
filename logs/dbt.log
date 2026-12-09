@@ -1,0 +1,124 @@
+[0m22:40:39.828127 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x788a3dedbec0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x788a3e9b9640>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x788a3e9b9580>]}
+
+
+============================== 22:40:39.833990 | 3c61dea3-f3e5-45aa-803e-52a8183fcb0c ==============================
+[0m22:40:39.833990 [info ] [MainThread]: Running with dbt=1.12.8
+[0m22:40:39.834911 [debug] [MainThread]: running dbt with arguments {'warn_error': 'None', 'fail_fast': 'False', 'use_colors': 'True', 'introspect': 'True', 'use_experimental_parser': 'False', 'profiles_dir': '/home/liora/.dbt', 'log_format': 'default', 'static_parser': 'True', 'target_path': 'None', 'quiet': 'False', 'indirect_selection': 'eager', 'empty': 'None', 'send_anonymous_usage_stats': 'True', 'invocation_command': 'dbt init dbt_project', 'cache_selected_only': 'False', 'maximum_seed_size_mib': '1', 'partial_parse': 'True', 'printer_width': '80', 'no_print': 'None', 'write_json': 'True', 'version_check': 'True', 'debug': 'False', 'log_path': 'logs', 'hints_enabled': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'log_cache_events': 'False'}
+[0m22:40:39.853287 [info ] [MainThread]: Creating dbt configuration folder at /home/liora/.dbt
+[0m22:40:39.855535 [debug] [MainThread]: Starter project path: /home/liora/DSA-Online-Retail-Data-Platform/dsavenv/lib/python3.12/site-packages/dbt/include/starter_project
+[0m22:40:39.860231 [info ] [MainThread]: Setting up your profile.
+[0m22:42:27.097277 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+
+[0m22:42:27.106480 [error] [MainThread]: Traceback (most recent call last):
+  File "/home/liora/DSA-Online-Retail-Data-Platform/dsavenv/lib/python3.12/site-packages/dbt/cli/requires.py", line 198, in wrapper
+    result, success = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liora/DSA-Online-Retail-Data-Platform/dsavenv/lib/python3.12/site-packages/dbt/cli/requires.py", line 144, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liora/DSA-Online-Retail-Data-Platform/dsavenv/lib/python3.12/site-packages/dbt/cli/main.py", line 504, in init
+    results = task.run()
+              ^^^^^^^^^^
+  File "/home/liora/DSA-Online-Retail-Data-Platform/dsavenv/lib/python3.12/site-packages/dbt/task/init.py", line 363, in run
+    self.setup_profile(profile_name)
+  File "/home/liora/DSA-Online-Retail-Data-Platform/dsavenv/lib/python3.12/site-packages/dbt/task/init.py", line 265, in setup_profile
+    self.create_profile_from_target(adapter, profile_name=profile_name)
+  File "/home/liora/DSA-Online-Retail-Data-Platform/dsavenv/lib/python3.12/site-packages/dbt/task/init.py", line 182, in create_profile_from_target
+    self.create_profile_from_profile_template(profile_template, profile_name)
+  File "/home/liora/DSA-Online-Retail-Data-Platform/dsavenv/lib/python3.12/site-packages/dbt/task/init.py", line 166, in create_profile_from_profile_template
+    target = self.generate_target_from_input(prompts, initial_target)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liora/DSA-Online-Retail-Data-Platform/dsavenv/lib/python3.12/site-packages/dbt/task/init.py", line 132, in generate_target_from_input
+    target[key] = click.prompt(
+                  ^^^^^^^^^^^^^
+  File "/home/liora/DSA-Online-Retail-Data-Platform/dsavenv/lib/python3.12/site-packages/click/termui.py", line 262, in prompt
+    value = prompt_func(prompt)
+            ^^^^^^^^^^^^^^^^^^^
+  File "/home/liora/DSA-Online-Retail-Data-Platform/dsavenv/lib/python3.12/site-packages/click/termui.py", line 245, in prompt_func
+    raise Abort() from None
+click.exceptions.Abort
+
+[0m22:42:27.111900 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": false, "command_wall_clock_time": 107.40598, "process_in_blocks": "66048", "process_kernel_time": 0.304634, "process_mem_max_rss": "111616", "process_out_blocks": "72", "process_user_time": 3.103091}
+[0m22:42:27.114335 [debug] [MainThread]: Command `dbt init` failed at 22:42:27.113791 after 107.41 seconds
+[0m22:42:27.116864 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x788a3f155940>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x788a3dd9fa10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x788a3de334a0>]}
+[0m22:42:27.118937 [debug] [MainThread]: Flushing usage events
+[0m22:42:28.859526 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m22:42:37.411693 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71dc0a77ff50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71dc0cba4cb0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71dc09dd1910>]}
+
+
+============================== 22:42:37.416223 | 07ccc268-cf4f-4dfd-86ff-f08d182b619e ==============================
+[0m22:42:37.416223 [info ] [MainThread]: Running with dbt=1.12.8
+[0m22:42:37.417172 [debug] [MainThread]: running dbt with arguments {'log_format': 'default', 'no_print': 'None', 'log_path': 'logs', 'send_anonymous_usage_stats': 'True', 'use_experimental_parser': 'False', 'debug': 'False', 'static_parser': 'True', 'log_cache_events': 'False', 'warn_error': 'None', 'version_check': 'True', 'profiles_dir': '/home/liora/.dbt', 'target_path': 'None', 'quiet': 'False', 'introspect': 'True', 'hints_enabled': 'True', 'maximum_seed_size_mib': '1', 'write_json': 'True', 'indirect_selection': 'eager', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'use_colors': 'True', 'fail_fast': 'False', 'printer_width': '80', 'empty': 'None', 'cache_selected_only': 'False', 'partial_parse': 'True', 'invocation_command': 'dbt init dbt_project --skip-profile-setup'}
+[0m22:42:37.431447 [info ] [MainThread]: A project called dbt_project already exists here.
+[0m22:42:37.432875 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 0.16331697, "process_in_blocks": "0", "process_kernel_time": 0.183679, "process_mem_max_rss": "106972", "process_out_blocks": "0", "process_user_time": 2.627416}
+[0m22:42:37.433987 [debug] [MainThread]: Command `dbt init` succeeded at 22:42:37.433827 after 0.16 seconds
+[0m22:42:37.434609 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71dc09caa690>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71dc0a77fc20>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x71dc0a77ff50>]}
+[0m22:42:37.435344 [debug] [MainThread]: Flushing usage events
+[0m22:42:38.753873 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m22:43:00.220124 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78484ca5d070>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78484eda8320>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78484bd6af30>]}
+
+
+============================== 22:43:00.223912 | e912f023-fa13-4f38-a086-be665ade62b4 ==============================
+[0m22:43:00.223912 [info ] [MainThread]: Running with dbt=1.12.8
+[0m22:43:00.224725 [debug] [MainThread]: running dbt with arguments {'empty': 'None', 'maximum_seed_size_mib': '1', 'log_path': 'logs', 'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'invocation_command': 'dbt init dbt_project --skip-profile-setup', 'warn_error': 'None', 'log_cache_events': 'False', 'hints_enabled': 'True', 'quiet': 'False', 'write_json': 'True', 'use_experimental_parser': 'False', 'debug': 'False', 'introspect': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'cache_selected_only': 'False', 'target_path': 'None', 'partial_parse': 'True', 'printer_width': '80', 'log_format': 'default', 'send_anonymous_usage_stats': 'True', 'use_colors': 'True', 'profiles_dir': '/home/liora/.dbt', 'indirect_selection': 'eager', 'fail_fast': 'False'}
+[0m22:43:00.237497 [debug] [MainThread]: Starter project path: /home/liora/DSA-Online-Retail-Data-Platform/dsavenv/lib/python3.12/site-packages/dbt/include/starter_project
+[0m22:43:00.242223 [info ] [MainThread]: Your new dbt project "dbt_project" was created!
+Initialized new project in /home/liora/DSA-Online-Retail-Data-Platform/dbt_project/dbt_project
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m22:43:00.244359 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 0.14119689, "process_in_blocks": "0", "process_kernel_time": 0.180779, "process_mem_max_rss": "107100", "process_out_blocks": "72", "process_user_time": 2.317176}
+[0m22:43:00.245699 [debug] [MainThread]: Command `dbt init` succeeded at 22:43:00.245457 after 0.14 seconds
+[0m22:43:00.246662 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78484bd11040>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78484d058b90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78484d05b770>]}
+[0m22:43:00.247693 [debug] [MainThread]: Flushing usage events
+[0m22:43:01.780919 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m22:49:41.675141 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7151aea63170>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7151adf5d820>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7151adf5d670>]}
+
+
+============================== 22:49:41.679317 | 8d702822-379d-4c26-a34e-20983bb6c795 ==============================
+[0m22:49:41.679317 [info ] [MainThread]: Running with dbt=1.12.8
+[0m22:49:41.680165 [debug] [MainThread]: running dbt with arguments {'send_anonymous_usage_stats': 'True', 'write_json': 'True', 'hints_enabled': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'introspect': 'True', 'debug': 'False', 'cache_selected_only': 'False', 'use_colors': 'True', 'invocation_command': 'dbt debug --profiles-dir .', 'log_path': 'logs', 'printer_width': '80', 'indirect_selection': 'eager', 'target_path': 'None', 'fail_fast': 'False', 'no_print': 'None', 'log_format': 'default', 'profiles_dir': '.', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'empty': 'None', 'static_parser': 'True', 'quiet': 'False', 'version_check': 'True', 'warn_error': 'None', 'use_experimental_parser': 'False', 'maximum_seed_size_mib': '1'}
+[0m22:49:41.696191 [info ] [MainThread]: dbt version: 1.12.8
+[0m22:49:41.696900 [info ] [MainThread]: python version: 3.12.3
+[0m22:49:41.697515 [info ] [MainThread]: python path: /home/liora/DSA-Online-Retail-Data-Platform/dsavenv/bin/python3
+[0m22:49:41.698122 [info ] [MainThread]: os info: Linux-6.17.0-29-generic-x86_64-with-glibc2.39
+[0m22:49:41.698792 [info ] [MainThread]: Using profiles dir at .
+[0m22:49:41.699372 [info ] [MainThread]: Using profiles.yml file at ./profiles.yml
+[0m22:49:41.699964 [info ] [MainThread]: Using dbt_project.yml file at /home/liora/DSA-Online-Retail-Data-Platform/dbt_project.yml
+[0m22:49:41.700608 [info ] [MainThread]: Configuration:
+[0m22:49:41.701183 [info ] [MainThread]:   profiles.yml file [[31mERROR not found[0m]
+[0m22:49:41.701901 [info ] [MainThread]:   dbt_project.yml file [[31mERROR not found[0m]
+[0m22:49:41.702650 [info ] [MainThread]: Required dependencies:
+[0m22:49:41.703457 [debug] [MainThread]: Executing "git --help"
+[0m22:49:41.706472 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--bare]\n           [--git-dir=<path>] [--work-tree=<path>] [--namespace=<name>]\n           [--config-env=<name>=<envvar>] <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone     Clone a repository into a new directory\n   init      Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add       Add file contents to the index\n   mv        Move or rename a file, a directory, or a symlink\n   restore   Restore working tree files\n   rm        Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect    Use binary search to find the commit that introduced a bug\n   diff      Show changes between commits, commit and working tree, etc\n   grep      Print lines matching a pattern\n   log       Show commit logs\n   show      Show various types of objects\n   status    Show the working tree status\n\ngrow, mark and tweak your common history\n   branch    List, create, or delete branches\n   commit    Record changes to the repository\n   merge     Join two or more development histories together\n   rebase    Reapply commits on top of another base tip\n   reset     Reset current HEAD to the specified state\n   switch    Switch branches\n   tag       Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch     Download objects and refs from another repository\n   pull      Fetch from and integrate with another repository or a local branch\n   push      Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m22:49:41.707368 [debug] [MainThread]: STDERR: "b''"
+[0m22:49:41.708024 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m22:49:41.708808 [info ] [MainThread]: Connection test skipped since no profile was found
+[0m22:49:41.709589 [info ] [MainThread]: [31m2 checks failed:[0m
+[0m22:49:41.710258 [info ] [MainThread]: dbt looked for a profiles.yml file in ./profiles.yml, but did
+not find one. For more information on configuring your profile, consult the
+documentation:
+
+https://docs.getdbt.com/docs/configure-your-profile
+
+
+[0m22:49:41.710911 [info ] [MainThread]: Project loading failed for the following reason:
+ project path </home/liora/DSA-Online-Retail-Data-Platform/dbt_project.yml> not found
+
+[0m22:49:41.712314 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": false, "command_wall_clock_time": 0.16196992, "process_in_blocks": "56", "process_kernel_time": 0.164569, "process_mem_max_rss": "106972", "process_out_blocks": "16", "process_user_time": 2.294002}
+[0m22:49:41.713125 [debug] [MainThread]: Command `dbt debug` failed at 22:49:41.712965 after 0.16 seconds
+[0m22:49:41.713882 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7151ad8549b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7151ae0b8350>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7151ad3db770>]}
+[0m22:49:41.714732 [debug] [MainThread]: Flushing usage events
+[0m22:49:43.452122 [debug] [MainThread]: An error was encountered while trying to flush usage events
