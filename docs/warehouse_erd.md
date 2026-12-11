@@ -2,6 +2,8 @@ Warehouse ERD
 Grain
 
 One row in fact_order_items represents one product sold in one order line.
+One row in FCT_PAYMENTS represents a single payment transaction for an order. 
+
 
 ```mermaid
 erDiagram
