@@ -1,0 +1,390 @@
+Q1: Sales grew from a small start in January (319,675) to a peak in October (9,444,080) before pulling back to 6,821,470 in November.
+ year | month |           revenue            |    previous_month_revenue    |      revenue_difference       
+------+-------+------------------------------+------------------------------+-------------------------------
+ 2026 |     1 |  319675.00000000000000000000 |                              |                              
+ 2026 |     2 | 3401110.00000000000000000000 |  319675.00000000000000000000 |  3081435.00000000000000000000
+ 2026 |     3 | 3144605.00000000000000000000 | 3401110.00000000000000000000 |  -256505.00000000000000000000
+ 2026 |     4 | 5936615.00000000000000000000 | 3144605.00000000000000000000 |  2792010.00000000000000000000
+ 2026 |     5 | 4912470.00000000000000000000 | 5936615.00000000000000000000 | -1024145.00000000000000000000
+ 2026 |     6 | 6133480.00000000000000000000 | 4912470.00000000000000000000 |  1221010.00000000000000000000
+ 2026 |     7 | 7155690.00000000000000000000 | 6133480.00000000000000000000 |  1022210.00000000000000000000
+ 2026 |     8 | 8321870.00000000000000000000 | 7155690.00000000000000000000 |  1166180.00000000000000000000
+ 2026 |     9 | 8011470.00000000000000000000 | 8321870.00000000000000000000 |  -310400.00000000000000000000
+ 2026 |    10 | 9444080.00000000000000000000 | 8011470.00000000000000000000 |  1432610.00000000000000000000
+ 2026 |    11 | 6821470.00000000000000000000 | 9444080.00000000000000000000 | -2622610.00000000000000000000
+(11 rows)
+
+Q2:The top products in each category are high-earning everyday items like Smart Watch, Blender, Canvas Sneakers, and Dumbbell set
+     category_name      |      product_name      |           revenue            | product_rank 
+------------------------+------------------------+------------------------------+--------------
+ Beauty & Personal Care | Electric Shaver        | 1856925.00000000000000000000 |            1
+ Beauty & Personal Care | Perfume Spray          | 1767550.00000000000000000000 |            2
+ Beauty & Personal Care | Hair Dryer             | 1294700.00000000000000000000 |            3
+ Beauty & Personal Care | Face Cleanser          |  809050.00000000000000000000 |            4
+ Beauty & Personal Care | Body Lotion            |  630960.00000000000000000000 |            5
+ Books & Stationery     | Paperback Novel        |  612500.00000000000000000000 |            1
+ Books & Stationery     | Desk Organizer         |  574650.00000000000000000000 |            2
+ Books & Stationery     | Weekly Planner         |  464625.00000000000000000000 |            3
+ Books & Stationery     | Marker Set             |  444320.00000000000000000000 |            4
+ Books & Stationery     | Notebook Pack          |  373125.00000000000000000000 |            5
+ Electronics            | Smart Watch            | 4520250.00000000000000000000 |            1
+ Electronics            | Bluetooth Speaker      | 2725200.00000000000000000000 |            2
+ Electronics            | Wireless Earbuds       | 2300475.00000000000000000000 |            3
+ Electronics            | Power Bank             | 1574250.00000000000000000000 |            4
+ Electronics            | Phone Charger          |  494550.00000000000000000000 |            5
+ Fashion                | Canvas Sneakers        | 2514750.00000000000000000000 |            1
+ Fashion                | Wrist Watch            | 2394000.00000000000000000000 |            2
+ Fashion                | Backpack               | 2002700.00000000000000000000 |            3
+ Fashion                | Ankara Shirt           | 1468200.00000000000000000000 |            4
+ Fashion                | Leather Belt           |  877500.00000000000000000000 |            5
+ Groceries              | Tomato Paste Carton    | 1427400.00000000000000000000 |            1
+ Groceries              | Rice 5kg               | 1386450.00000000000000000000 |            2
+ Groceries              | Vegetable Oil 3L       | 1008750.00000000000000000000 |            3
+ Groceries              | Instant Noodles Carton |  744575.00000000000000000000 |            4
+ Groceries              | Honey 500g             |  517650.00000000000000000000 |            5
+ Home & Kitchen         | Blender                | 3351600.00000000000000000000 |            1
+ Home & Kitchen         | Dinner Set             | 3287900.00000000000000000000 |            2
+ Home & Kitchen         | Bedsheet Set           | 1926400.00000000000000000000 |            3
+ Home & Kitchen         | Electric Kettle        | 1690000.00000000000000000000 |            4
+ Home & Kitchen         | Non-stick Frying Pan   | 1322875.00000000000000000000 |            5
+ Sports & Outdoors      | Dumbbell Set           | 2282400.00000000000000000000 |            1
+ Sports & Outdoors      | Football               | 1332800.00000000000000000000 |            2
+ Sports & Outdoors      | Yoga Mat               |  817500.00000000000000000000 |            3
+ Sports & Outdoors      | Running Shorts         |  684300.00000000000000000000 |            4
+ Sports & Outdoors      | Water Bottle           |  491575.00000000000000000000 |            5
+ Toys & Games           | Doll House             | 2034075.00000000000000000000 |            1
+ Toys & Games           | Remote Control Car     | 1998000.00000000000000000000 |            2
+ Toys & Games           | Building Blocks        | 1314800.00000000000000000000 |            3
+ Toys & Games           | Board Game             | 1145650.00000000000000000000 |            4
+ Toys & Games           | Jigsaw Puzzle          |  870450.00000000000000000000 |            5
+(40 rows)
+
+Q3: All 298 active buyers are split evenly into Gold, Silver, and Bronze tiers by total spend led by Halima Salami(691,425) and Adebayo Abubakar(669,925)
+           customer_key           |   customer_name   |       lifetime_value        | customer_tier 
+----------------------------------+-------------------+-----------------------------+---------------
+ c45147dee729311ef5b5c3003946c48f | Halima Salami     | 691425.00000000000000000000 | Gold
+ 1c383cd30b7c298ab50293adfecb7b18 | Adebayo Abubakar  | 669925.00000000000000000000 | Gold
+ fbd7939d674997cdb4692d34de8633c4 | Yusuf Bello       | 533815.00000000000000000000 | Gold
+ 8f85517967795eeef66c225f7883bdcb | Amina Ibekwe      | 533025.00000000000000000000 | Gold
+ a5bfc9e07964f8dddeb95fc584cd965d | Funke Lawal       | 531075.00000000000000000000 | Gold
+ f457c545a9ded88f18ecee47145a72c0 | Segun Adeyemi     | 525765.00000000000000000000 | Gold
+ eccbc87e4b5ce2fe28308fd9f2a7baf3 | Bola Ogunleye     | 513565.00000000000000000000 | Gold
+ 94f6d7e04a4d452035300f18b984988c | Uche Fashola      | 510325.00000000000000000000 | Gold
+ 06409663226af2f3114485aa4e0a23b4 | Obinna Abubakar   | 499505.00000000000000000000 | Gold
+ 0e65972dce68dad4d52d063967f0a705 | Ngozi Musa        | 497970.00000000000000000000 | Gold
+ 96da2f590cd7246bbde0051047b0d6f7 | Kemi Obi          | 495210.00000000000000000000 | Gold
+ 918317b57931b6b7a7d29490fe5ec9f9 | Segun Onyeka      | 481225.00000000000000000000 | Gold
+ 98f13708210194c475687be6106a3b84 | Obinna Ogunleye   | 476450.00000000000000000000 | Gold
+ 3ef815416f775098fe977004015c6193 | Bola Okafor       | 448530.00000000000000000000 | Gold
+ ec8956637a99787bd197eacd77acce5e | Adebayo Eze       | 447875.00000000000000000000 | Gold
+ 47d1e990583c9c67424d369f3414728e | Zainab Ogunleye   | 441990.00000000000000000000 | Gold
+ c4ca4238a0b923820dcc509a6f75849b | Zainab Okonkwo    | 441465.00000000000000000000 | Gold
+ b53b3a3d6ab90ce0268229151c9bde11 | Uche Onyeka       | 440530.00000000000000000000 | Gold
+ f7e6c85504ce6e82442c770f7c8606f0 | Tunde Okonkwo     | 434375.00000000000000000000 | Gold
+ e4da3b7fbbce2345d7772b0674a318d5 | Fatima Bello      | 432355.00000000000000000000 | Gold
+ 698d51a19d8a121ce581499d7b701668 | Blessing Lawal    | 427515.00000000000000000000 | Gold
+ 5ef059938ba799aaa845e1c2e8a762bd | Zainab Ibekwe     | 426675.00000000000000000000 | Gold
+ b6d767d2f8ed5d21a44b0e5886680cb9 | Amina Nwosu       | 417750.00000000000000000000 | Gold
+ c81e728d9d4c2f636f067f89cc14862c | Chioma Nwosu      | 415590.00000000000000000000 | Gold
+ 6cdd60ea0045eb7a6ec44c54d29ed402 | Fatima Abubakar   | 400410.00000000000000000000 | Gold
+ c20ad4d76fe97759aa27a0c99bff6710 | Amina Akinde      | 396430.00000000000000000000 | Gold
+ 37693cfc748049e45d87b8c7d8b9aacd | Chidi Lawal       | 394925.00000000000000000000 | Gold
+ ed3d2c21991e3bef5e069713af9fa6ca | Chioma Afolabi    | 387480.00000000000000000000 | Gold
+ 3cec07e9ba5f5bb252d13f5f431e4bbb | Ngozi Onyeka      | 383650.00000000000000000000 | Gold
+ 084b6fbb10729ed4da8c3d3f5a3ae7c9 | Blessing Ibekwe   | 383300.00000000000000000000 | Gold
+ d09bf41544a3365a46c9077ebb5e35c3 | Fatima Ogunleye   | 377475.00000000000000000000 | Gold
+ 84d9ee44e457ddef7f2c4f25dc8fa865 | Tunde Afolabi     | 377385.00000000000000000000 | Gold
+ 35f4a8d465e6e1edc05f3d8ab658c551 | Chioma Lawal      | 375885.00000000000000000000 | Gold
+ 8613985ec49eb8f757ae6439e879bb2a | Fatima Okafor     | 374215.00000000000000000000 | Gold
+ a597e50502f5ff68e3e25b9114205d4a | Adebayo Onyeka    | 370770.00000000000000000000 | Gold
+ a5e00132373a7031000fd987a3c9f87b | Yusuf Lawal       | 370380.00000000000000000000 | Gold
+ a4a042cf4fd6bfb47701cbc8a1653ada | Emeka Musa        | 363210.00000000000000000000 | Gold
+ 74db120f0a8e5646ef5a30154e9f6deb | Kemi Musa         | 362405.00000000000000000000 | Gold
+ f90f2aca5c640289d0a29417bcb63a37 | Funke Adeyemi     | 360460.00000000000000000000 | Gold
+ 07cdfd23373b17c6b337251c22b7ea57 | Amina Okafor      | 354800.00000000000000000000 | Gold
+ 63dc7ed1010d3c3b8269faf0ba7491d4 | Bola Obi          | 354050.00000000000000000000 | Gold
+ 093f65e080a295f8076b1c5722a46aa2 | Uche Danjuma      | 348175.00000000000000000000 | Gold
+ 7f1de29e6da19d22b51c68001e7e0e54 | Uche Onyeka       | 346575.00000000000000000000 | Gold
+ c0e190d8267e36708f955d7ab048990d | Sade Danjuma      | 345645.00000000000000000000 | Gold
+ a1d0c6e83f027327d8461063f4ac58a6 | Yusuf Fashola     | 344650.00000000000000000000 | Gold
+ c52f1bd66cc19d05628bd8bf27af3ad6 | Bola Danjuma      | 341700.00000000000000000000 | Gold
+ 6364d3f0f495b6ab9dcf8d3b5c6e0b01 | Fatima Nwosu      | 341100.00000000000000000000 | Gold
+ ea5d2f1c4608232e07d3aa3d998e5135 | Funke Obi         | 332020.00000000000000000000 | Gold
+ 705f2172834666788607efbfca35afb3 | Chidi Bello       | 331100.00000000000000000000 | Gold
+ c8ffe9a587b126f152ed3d89a146b445 | Adebayo Lawal     | 328025.00000000000000000000 | Gold
+ 7eabe3a1649ffa2b3ff8c02ebfd5659f | Chidi Akinde      | 322395.00000000000000000000 | Gold
+ 9bf31c7ff062936a96d3c8bd1f8f2ff3 | Sade Musa         | 320850.00000000000000000000 | Gold
+ 19ca14e7ea6328a42e0eb13d585e4c22 | Sade Adeleke      | 320800.00000000000000000000 | Gold
+ 0a09c8844ba8f0936c20bd791130d6b6 | Tunde Danjuma     | 319675.00000000000000000000 | Gold
+ 3988c7f88ebcb58c6ce932b957b6f332 | Blessing Balogun  | 319090.00000000000000000000 | Gold
+ a8f15eda80c50adb0e71943adc8015cf | Tunde Okonkwo     | 317825.00000000000000000000 | Gold
+ 54229abfcfa5649e7003b83dd4755294 | Blessing Eze      | 315000.00000000000000000000 | Gold
+ 8f121ce07d74717e0b1f21d122e04521 | Emeka Okonkwo     | 314340.00000000000000000000 | Gold
+ 3416a75f4cea9109507cacd8e2f2aefc | Chioma Balogun    | 313050.00000000000000000000 | Gold
+ f033ab37c30201f73f142449d037028d | Funke Danjuma     | 307600.00000000000000000000 | Gold
+ 9188905e74c28e489b44e954ec0b9bca | Amina Abubakar    | 307490.00000000000000000000 | Gold
+ d67d8ab4f4c10bf22aa353e27879133c | Halima Okonkwo    | 303750.00000000000000000000 | Gold
+ 67c6a1e7ce56d3d6fa748ab6d9af3fd7 | Funke Salami      | 302500.00000000000000000000 | Gold
+ eb163727917cbba1eea208541a643e74 | Bola Okonkwo      | 301650.00000000000000000000 | Gold
+ 26657d5ff9020d2abefe558796b99584 | Adebayo Lawal     | 301100.00000000000000000000 | Gold
+ c7e1249ffc03eb9ded908c236bd1996d | Halima Bello      | 300245.00000000000000000000 | Gold
+ 8c19f571e251e61cb8dd3612f26d5ecf | Blessing Abubakar | 298200.00000000000000000000 | Gold
+ 6974ce5ac660610b44d9b9fed0ff9548 | Blessing Afolabi  | 297325.00000000000000000000 | Gold
+ 7a614fd06c325499f1680b9896beedeb | Kemi Okonkwo      | 297055.00000000000000000000 | Gold
+ f2217062e9a397a1dca429e7d70bc6ca | Chidi Ogunleye    | 295550.00000000000000000000 | Gold
+ 979d472a84804b9f647bc185a877a8b5 | Amina Abubakar    | 291650.00000000000000000000 | Gold
+ 39059724f73a9969845dfe4146c5660e | Chidi Ibekwe      | 289910.00000000000000000000 | Gold
+ 06138bc5af6023646ede0e1f7c1eac75 | Bola Ibekwe       | 289450.00000000000000000000 | Gold
+ 9f61408e3afb633e50cdf1b20de6f466 | Chioma Balogun    | 289385.00000000000000000000 | Gold
+ 091d584fced301b442654dd8c23b3fc9 | Fatima Ibekwe     | 288070.00000000000000000000 | Gold
+ c74d97b01eae257e44aa9d5bade97baf | Blessing Abubakar | 287405.00000000000000000000 | Gold
+ 6a9aeddfc689c1d0e3b9ccc3ab651bc5 | Tunde Fashola     | 286735.00000000000000000000 | Gold
+ 7e7757b1e12abcb736ab9a754ffb617a | Emeka Balogun     | 285995.00000000000000000000 | Gold
+ a2557a7b2e94197ff767970b67041697 | Adebayo Obi       | 285880.00000000000000000000 | Gold
+ 1d7f7abc18fcb43975065399b0d1e48e | Bola Afolabi      | 284200.00000000000000000000 | Gold
+ 013d407166ec4fa56eb1e1f8cbe183b9 | Ibrahim Onyeka    | 283925.00000000000000000000 | Gold
+ 006f52e9102a8d3be2fe5614f42ba989 | Tunde Ogunleye    | 280155.00000000000000000000 | Gold
+ 70efdf2ec9b086079795c442636b55fb | Chidi Okonkwo     | 279225.00000000000000000000 | Gold
+ 7f100b7b36092fb9b06dfb4fac360931 | Uche Adeleke      | 278575.00000000000000000000 | Gold
+ 1afa34a7f984eeabdbb0a7d494132ee5 | Sade Okafor       | 277325.00000000000000000000 | Gold
+ 735b90b4568125ed6c3f678819b6e058 | Halima Okonkwo    | 276100.00000000000000000000 | Gold
+ 8d5e957f297893487bd98fa830fa6413 | Funke Obi         | 275185.00000000000000000000 | Gold
+ 6da9003b743b65f4c0ccd295cc484e57 | Fatima Adeyemi    | 273750.00000000000000000000 | Gold
+ 63923f49e5241343aa7acb6a06a751e7 | Halima Nwosu      | 269425.00000000000000000000 | Gold
+ d395771085aab05244a4fb8fd91bf4ee | Obinna Okafor     | 268850.00000000000000000000 | Gold
+ f7177163c833dff4b38fc8d2872f1ec6 | Chioma Ogunleye   | 268075.00000000000000000000 | Gold
+ e00da03b685a0dd18fb6a08af0923de0 | Yusuf Akinde      | 265825.00000000000000000000 | Gold
+ 34173cb38f07f89ddbebc2ac9128303f | Funke Fashola     | 264900.00000000000000000000 | Gold
+ 76dc611d6ebaafc66cc0879c71b5db5c | Uche Balogun      | 264220.00000000000000000000 | Gold
+ bf8229696f7a3bb4700cfddef19fa23f | Obinna Balogun    | 260835.00000000000000000000 | Gold
+ a684eceee76fc522773286a895bc8436 | Uche Musa         | 259750.00000000000000000000 | Gold
+ 19f3cd308f1455b3fa09a282e0d496f4 | Amina Adeleke     | 259175.00000000000000000000 | Gold
+ 854d6fae5ee42911677c739ee1734486 | Uche Adeyemi      | 258750.00000000000000000000 | Gold
+ a97da629b098b75c294dffdc3e463904 | Tunde Adeyemi     | 258325.00000000000000000000 | Gold
+ 7ef605fc8dba5425d6965fbd4c8fbe1f | Ibrahim Eze       | 252990.00000000000000000000 | Gold
+ 1c9ac0159c94d8d0cbedc973445af2da | Sade Adeleke      | 250275.00000000000000000000 | Silver
+ a3f390d88e4c41f2747bfa2f1b5f87db | Zainab Afolabi    | 247275.00000000000000000000 | Silver
+ 7647966b7343c29048673252e490f736 | Emeka Obi         | 246955.00000000000000000000 | Silver
+ 6c8349cc7260ae62e3b1396831a8398f | Uche Fashola      | 246045.00000000000000000000 | Silver
+ d2ddea18f00665ce8623e36bd4e3c7c5 | Fatima Salami     | 244450.00000000000000000000 | Silver
+ bcbe3365e6ac95ea2c0343a2395834dd | Segun Okafor      | 243875.00000000000000000000 | Silver
+ 36660e59856b4de58a219bcf4e27eba3 | Funke Abubakar    | 243365.00000000000000000000 | Silver
+ 140f6969d5213fd0ece03148e62e461e | Bola Musa         | 242325.00000000000000000000 | Silver
+ 9dcb88e0137649590b755372b040afad | Funke Salami      | 242000.00000000000000000000 | Silver
+ 4c56ff4ce4aaf9573aa5dff913df997a | Segun Eze         | 240910.00000000000000000000 | Silver
+ 65b9eea6e1cc6bb9f0cd2a47751a186f | Chidi Ibekwe      | 239900.00000000000000000000 | Silver
+ e369853df766fa44e1ed0ff613f563bd | Funke Okonkwo     | 238210.00000000000000000000 | Silver
+ 6883966fd8f918a4aa29be29d2c386fb | Chidi Okafor      | 235420.00000000000000000000 | Silver
+ da4fb5c6e93e74d3df8527599fa62642 | Ngozi Afolabi     | 234540.00000000000000000000 | Silver
+ 045117b0e0a11a242b9765e79cbf113f | Ngozi Okonkwo     | 233625.00000000000000000000 | Silver
+ d1f491a404d6854880943e5c3cd9ca25 | Yusuf Bello       | 232875.00000000000000000000 | Silver
+ 58a2fc6ed39fd083f55d4182bf88826d | Chidi Obi         | 231880.00000000000000000000 | Silver
+ f4b9ec30ad9f68f89b29639786cb62ef | Funke Ibekwe      | 231555.00000000000000000000 | Silver
+ 8f53295a73878494e9bc8dd6c3c7104f | Zainab Okonkwo    | 231435.00000000000000000000 | Silver
+ d947bf06a885db0d477d707121934ff8 | Sade Nwosu        | 229465.00000000000000000000 | Silver
+ 8f14e45fceea167a5a36dedd4bea2543 | Emeka Danjuma     | 228425.00000000000000000000 | Silver
+ 4c5bde74a8f110656874902f07378009 | Adebayo Salami    | 228150.00000000000000000000 | Silver
+ d296c101daa88a51f6ca8cfc1ac79b50 | Emeka Okafor      | 226825.00000000000000000000 | Silver
+ 38b3eff8baf56627478ec76a704e9b52 | Amina Nwosu       | 225825.00000000000000000000 | Silver
+ 01161aaa0b6d1345dd8fe4e481144d84 | Chidi Abubakar    | 224130.00000000000000000000 | Silver
+ f7664060cc52bc6f3d620bcedc94a4b6 | Uche Okonkwo      | 221375.00000000000000000000 | Silver
+ 38db3aed920cf82ab059bfccbd02be6a | Chidi Onyeka      | 220625.00000000000000000000 | Silver
+ e56954b4f6347e897f954495eab16a88 | Ibrahim Salami    | 220325.00000000000000000000 | Silver
+ 1f0e3dad99908345f7439f8ffabdffc4 | Adebayo Fashola   | 219880.00000000000000000000 | Silver
+ 38af86134b65d0f10fe33d30dd76442e | Obinna Danjuma    | 219820.00000000000000000000 | Silver
+ 2b24d495052a8ce66358eb576b8912c8 | Uche Abubakar     | 219405.00000000000000000000 | Silver
+ 289dff07669d7a23de0ef88d2f7129e7 | Fatima Adeleke    | 218845.00000000000000000000 | Silver
+ 17e62166fc8586dfa4d1bc0e1742c08b | Chidi Balogun     | 216410.00000000000000000000 | Silver
+ 2a79ea27c279e471f4d180b08d62b00a | Sade Musa         | 215420.00000000000000000000 | Silver
+ eae27d77ca20db309e056e3d2dcd7d69 | Amina Nwosu       | 215130.00000000000000000000 | Silver
+ 1ff8a7b5dc7a7d1f0ed65aaa29c04b1e | Halima Bello      | 212250.00000000000000000000 | Silver
+ 903ce9225fca3e988c2af215d4e544d3 | Yusuf Adeyemi     | 208325.00000000000000000000 | Silver
+ 182be0c5cdcd5072bb1864cdee4d3d6e | Tunde Eze         | 207900.00000000000000000000 | Silver
+ 555d6702c950ecb729a966504af0a635 | Segun Fashola     | 206760.00000000000000000000 | Silver
+ 07e1cd7dca89a1678042477183b7ac3f | Ibrahim Salami    | 206405.00000000000000000000 | Silver
+ 3c59dc048e8850243be8079a5c74d079 | Emeka Balogun     | 205350.00000000000000000000 | Silver
+ 7f6ffaa6bb0b408017b62254211691b5 | Blessing Balogun  | 203650.00000000000000000000 | Silver
+ 502e4a16930e414107ee22b6198c578f | Kemi Danjuma      | 203235.00000000000000000000 | Silver
+ 31fefc0e570cb3860f2a6d4b38c6490d | Funke Ibekwe      | 201375.00000000000000000000 | Silver
+ c9f0f895fb98ab9159f51fd0297e236d | Tunde Okafor      | 199500.00000000000000000000 | Silver
+ 37a749d808e46495a8da1e5352d03cae | Ngozi Adeyemi     | 199085.00000000000000000000 | Silver
+ 20f07591c6fcb220ffe637cda29bb3f6 | Fatima Obi        | 198485.00000000000000000000 | Silver
+ b1d10e7bafa4421218a51b1e1f1b0ba2 | Blessing Salami   | 198225.00000000000000000000 | Silver
+ 93db85ed909c13838ff95ccfa94cebd9 | Chidi Ibekwe      | 198040.00000000000000000000 | Silver
+ 839ab46820b524afda05122893c2fe8e | Chioma Nwosu      | 196340.00000000000000000000 | Silver
+ d96409bf894217686ba124d7356686c9 | Sade Bello        | 196325.00000000000000000000 | Silver
+ 16a5cdae362b8d27a1d8f8c7b78b4330 | Chioma Ogunleye   | 193460.00000000000000000000 | Silver
+ 9b04d152845ec0a378394003c96da594 | Kemi Ibekwe       | 190650.00000000000000000000 | Silver
+ a5771bce93e200c36f7cd9dfd0e5deaa | Yusuf Okafor      | 189770.00000000000000000000 | Silver
+ 1679091c5a880faf6fb5e6087eb1b2dc | Ibrahim Akinde    | 189710.00000000000000000000 | Silver
+ 57aeee35c98205091e18d1140e9f38cf | Emeka Danjuma     | 189175.00000000000000000000 | Silver
+ 2a38a4a9316c49e5a833517c45d31070 | Sade Bello        | 188850.00000000000000000000 | Silver
+ c24cd76e1ce41366a4bbe8a49b02a028 | Amina Okonkwo     | 186040.00000000000000000000 | Silver
+ b3e3e393c77e35a4a3f3cbd1e429b5dc | Emeka Danjuma     | 184625.00000000000000000000 | Silver
+ 65ded5353c5ee48d0b7d48c591b8f430 | Ibrahim Obi       | 184260.00000000000000000000 | Silver
+ 1534b76d325a8f591b52d302e7181331 | Kemi Obi          | 181800.00000000000000000000 | Silver
+ 9766527f2b5d3e95d4a733fcfb77bd7e | Kemi Afolabi      | 181750.00000000000000000000 | Silver
+ 44f683a84163b3523afe57c2e008bc8c | Tunde Okafor      | 180320.00000000000000000000 | Silver
+ 115f89503138416a242f40fb7d7f338e | Ibrahim Ogunleye  | 176560.00000000000000000000 | Silver
+ 45c48cce2e2d7fbdea1afc51c7c6ad26 | Amina Okafor      | 174760.00000000000000000000 | Silver
+ 7cbbc409ec990f19c78c75bd1e06f215 | Emeka Adeyemi     | 174525.00000000000000000000 | Silver
+ f899139df5e1059396431415e770c6dd | Emeka Adeyemi     | 174100.00000000000000000000 | Silver
+ ca46c1b9512a7a8315fa3c5a946e8265 | Tunde Eze         | 173610.00000000000000000000 | Silver
+ e2c420d928d4bf8ce0ff2ec19b371514 | Chioma Bello      | 173340.00000000000000000000 | Silver
+ 6f3ef77ac0e3619e98159e9b6febf557 | Halima Ibekwe     | 172125.00000000000000000000 | Silver
+ 9872ed9fc22fc182d371c3e9ed316094 | Sade Danjuma      | 171665.00000000000000000000 | Silver
+ 9b8619251a19057cff70779273e95aa6 | Sade Abubakar     | 171200.00000000000000000000 | Silver
+ 621bf66ddb7c962aa0d22ac97d69b793 | Amina Nwosu       | 171060.00000000000000000000 | Silver
+ 757b505cfd34c64c85ca5b5690ee5293 | Zainab Onyeka     | 170855.00000000000000000000 | Silver
+ 43ec517d68b6edd3015b3edc9a11367b | Tunde Nwosu       | 170710.00000000000000000000 | Silver
+ cb70ab375662576bd1ac5aaf16b3fca4 | Zainab Musa       | 168390.00000000000000000000 | Silver
+ 0777d5c17d4066b82ab86dff8a46af6f | Segun Salami      | 166275.00000000000000000000 | Silver
+ b1a59b315fc9a3002ce38bbe070ec3f5 | Segun Salami      | 165740.00000000000000000000 | Silver
+ e165421110ba03099a1c0393373c5b43 | Bola Nwosu        | 165020.00000000000000000000 | Silver
+ cfa0860e83a4c3a763a7e62d825349f7 | Segun Eze         | 164830.00000000000000000000 | Silver
+ ad61ab143223efbc24c7d2583be69251 | Uche Okonkwo      | 162300.00000000000000000000 | Silver
+ f718499c1c8cef6730f9fd03c8125cab | Chidi Lawal       | 160810.00000000000000000000 | Silver
+ 6ea9ab1baa0efb9e19094440c317e21b | Ngozi Salami      | 160180.00000000000000000000 | Silver
+ 2838023a778dfaecdc212708f721b788 | Tunde Obi         | 159450.00000000000000000000 | Silver
+ 32bb90e8976aab5298d5da10fe66f21d | Tunde Adeyemi     | 158050.00000000000000000000 | Silver
+ a3c65c2974270fd093ee8a9bf8ae7d0b | Obinna Bello      | 157645.00000000000000000000 | Silver
+ a87ff679a2f3e71d9181a67b7542122c | Blessing Adeyemi  | 157550.00000000000000000000 | Silver
+ 26e359e83860db1d11b6acca57d8ea88 | Adebayo Adeyemi   | 156260.00000000000000000000 | Silver
+ ec5decca5ed3d6b8079e2e7e7bacc9f2 | Fatima Balogun    | 153825.00000000000000000000 | Silver
+ c0c7c76d30bd3dcaefc96f40275bdc0a | Kemi Obi          | 151575.00000000000000000000 | Silver
+ 4734ba6f3de83d861c3176a6273cac6d | Kemi Onyeka       | 150550.00000000000000000000 | Silver
+ cedebb6e872f539bef8c3f919874e9d7 | Zainab Danjuma    | 148780.00000000000000000000 | Silver
+ fe131d7f5a6b38b23cc967316c13dae2 | Zainab Obi        | 148425.00000000000000000000 | Silver
+ d1fe173d08e959397adf34b1d77e88d7 | Sade Ogunleye     | 148175.00000000000000000000 | Silver
+ 642e92efb79421734881b53e1e1b18b6 | Zainab Afolabi    | 145625.00000000000000000000 | Silver
+ 9fc3d7152ba9336a670e36d0ed79bc43 | Fatima Ogunleye   | 145300.00000000000000000000 | Silver
+ 03c6b06952c750899bb03d998e631860 | Adebayo Balogun   | 144925.00000000000000000000 | Silver
+ d6baf65e0b240ce177cf70da146c8dc8 | Ngozi Abubakar    | 142700.00000000000000000000 | Silver
+ 5f93f983524def3dca464469d2cf9f3e | Yusuf Ibekwe      | 141210.00000000000000000000 | Silver
+ fe9fc289c3ff0af142b6d3bead98a923 | Obinna Afolabi    | 140370.00000000000000000000 | Bronze
+ a4f23670e1833f3fdb077ca70bbd5d66 | Kemi Balogun      | 137925.00000000000000000000 | Bronze
+ 85d8ce590ad8981ca2c8286f79f59954 | Blessing Salami   | 137580.00000000000000000000 | Bronze
+ cfecdb276f634854f3ef915e2e980c31 | Bola Nwosu        | 136900.00000000000000000000 | Bronze
+ 1385974ed5904a438616ff7bdb3f7439 | Tunde Balogun     | 136850.00000000000000000000 | Bronze
+ aab3238922bcc25a6f606eb525ffdc56 | Uche Obi          | 136750.00000000000000000000 | Bronze
+ 8e296a067a37563370ded05f5a3bf3ec | Kemi Danjuma      | 135175.00000000000000000000 | Bronze
+ 49182f81e6a13cf5eaa496d51fea6406 | Yusuf Lawal       | 135100.00000000000000000000 | Bronze
+ 0e01938fc48a2cfb5f2217fbfb00722d | Amina Bello       | 133000.00000000000000000000 | Bronze
+ 0336dcbab05b9d5ad24f4333c7658a0e | Halima Fashola    | 131825.00000000000000000000 | Bronze
+ f0935e4cd5920aa6c7c996a5ee53a70f | Yusuf Obi         | 131500.00000000000000000000 | Bronze
+ 6f4922f45568161a8cdf4ad2299f6d23 | Fatima Balogun    | 129595.00000000000000000000 | Bronze
+ 3def184ad8f4755ff269862ea77393dd | Yusuf Bello       | 126275.00000000000000000000 | Bronze
+ e3796ae838835da0b6f6ea37bcf8bcb7 | Fatima Okafor     | 123875.00000000000000000000 | Bronze
+ 577ef1154f3240ad5b9b413aa7346a1e | Ibrahim Adeleke   | 123325.00000000000000000000 | Bronze
+ fc490ca45c00b1249bbe3554a4fdf6fb | Segun Obi         | 122250.00000000000000000000 | Bronze
+ 2723d092b63885e0d7c260cc007e8b9d | Bola Adeyemi      | 120150.00000000000000000000 | Bronze
+ db8e1af0cb3aca1ae2d0018624204529 | Chidi Akinde      | 118650.00000000000000000000 | Bronze
+ 072b030ba126b2f4b2374f342be9ed44 | Chidi Balogun     | 117775.00000000000000000000 | Bronze
+ 5878a7ab84fb43402106c575658472fa | Amina Adeleke     | 114260.00000000000000000000 | Bronze
+ e2c0be24560d78c5e599c2a9c9d0bbd2 | Segun Okonkwo     | 112850.00000000000000000000 | Bronze
+ 3295c76acbf4caaed33c36b1b5fc2cb1 | Obinna Bello      | 112350.00000000000000000000 | Bronze
+ c51ce410c124a10e0db5e4b97fc2af39 | Blessing Adeyemi  | 111200.00000000000000000000 | Bronze
+ fa7cdfad1a5aaf8370ebeda47a1ff1c3 | Blessing Nwosu    | 110625.00000000000000000000 | Bronze
+ 7f39f8317fbdb1988ef4c628eba02591 | Chidi Akinde      | 110450.00000000000000000000 | Bronze
+ d3d9446802a44259755d38e6d163e820 | Bola Akinde       | 109810.00000000000000000000 | Bronze
+ ac1dd209cbcc5e5d1c6e28598e8cbbe8 | Yusuf Afolabi     | 108980.00000000000000000000 | Bronze
+ ec8ce6abb3e952a85b8551ba726a1227 | Emeka Abubakar    | 108950.00000000000000000000 | Bronze
+ 14bfa6bb14875e45bba028a21ed38046 | Fatima Bello      | 107175.00000000000000000000 | Bronze
+ be83ab3ecd0db773eb2dc1b0a17836a1 | Chioma Bello      | 106600.00000000000000000000 | Bronze
+ 02e74f10e0327ad868d138f2b4fdd6f0 | Yusuf Adeyemi     | 106500.00000000000000000000 | Bronze
+ eecca5b6365d9607ee5a9d336962c534 | Uche Balogun      | 106400.00000000000000000000 | Bronze
+ 82161242827b703e6acf9c726942a1e4 | Kemi Afolabi      | 105250.00000000000000000000 | Bronze
+ e96ed478dab8595a7dbda4cbcbee168f | Ibrahim Salami    | 102650.00000000000000000000 | Bronze
+ bd686fd640be98efaae0091fa301e613 | Bola Salami       | 102425.00000000000000000000 | Bronze
+ 48aedb8880cab8c45637abc7493ecddd | Ibrahim Salami    | 102350.00000000000000000000 | Bronze
+ 9cfdf10e8fc047a44b08ed031e1f0ed1 | Uche Ibekwe       | 100300.00000000000000000000 | Bronze
+ 53c3bce66e43be4f209556518c2fcb54 | Amina Lawal       |  99700.00000000000000000000 | Bronze
+ 33e75ff09dd601bbe69f351039152189 | Emeka Bello       |  99475.00000000000000000000 | Bronze
+ 539fd53b59e3bb12d203f45a912eeaf2 | Amina Danjuma     |  98220.00000000000000000000 | Bronze
+ 9c838d2e45b2ad1094d42f4ef36764f6 | Fatima Lawal      |  96900.00000000000000000000 | Bronze
+ 335f5352088d7d9bf74191e006d8e24c | Adebayo Musa      |  96450.00000000000000000000 | Bronze
+ 92cc227532d17e56e07902b254dfad10 | Yusuf Okonkwo     |  95950.00000000000000000000 | Bronze
+ 98dce83da57b0395e163467c9dae521b | Chidi Musa        |  95500.00000000000000000000 | Bronze
+ b73ce398c39f506af761d2277d853a92 | Ibrahim Abubakar  |  95475.00000000000000000000 | Bronze
+ 82aa4b0af34c2313a562076992e50aa3 | Obinna Balogun    |  93375.00000000000000000000 | Bronze
+ 9778d5d219c5080b9a6a17bef029331c | Ngozi Adeleke     |  92720.00000000000000000000 | Bronze
+ e2ef524fbf3d9fe611d5a8e90fefdc9c | Emeka Danjuma     |  91600.00000000000000000000 | Bronze
+ 66f041e16a60928b05a7e228a89c3799 | Blessing Lawal    |  89550.00000000000000000000 | Bronze
+ 46ba9f2a6976570b0353203ec4474217 | Segun Musa        |  89100.00000000000000000000 | Bronze
+ ef0d3930a7b6c95bd2b32ed45989c61f | Kemi Lawal        |  88800.00000000000000000000 | Bronze
+ d9d4f495e875a2e075a1a4a6e1b9770f | Yusuf Ogunleye    |  88660.00000000000000000000 | Bronze
+ 5fd0b37cd7dbbb00f97ba6ce92bf5add | Ibrahim Adeleke   |  88525.00000000000000000000 | Bronze
+ 73278a4a86960eeb576a8fd4c9ec6997 | Uche Bello        |  86240.00000000000000000000 | Bronze
+ 812b4ba287f5ee0bc9d43bbf5bbe87fb | Yusuf Ogunleye    |  85075.00000000000000000000 | Bronze
+ 02522a2b2726fb0a03bb19f2d8d9524d | Adebayo Abubakar  |  84800.00000000000000000000 | Bronze
+ 060ad92489947d410d897474079c1477 | Emeka Abubakar    |  84400.00000000000000000000 | Bronze
+ 0aa1883c6411f7873cb83dacb17b0afc | Chioma Okonkwo    |  83700.00000000000000000000 | Bronze
+ 42a0e188f5033bc65bf8d78622277c4e | Obinna Musa       |  83275.00000000000000000000 | Bronze
+ 1700002963a49da13542e0726b7bb758 | Obinna Akinde     |  82800.00000000000000000000 | Bronze
+ d82c8d1619ad8176d665453cfb2e55f0 | Ngozi Bello       |  82150.00000000000000000000 | Bronze
+ fc221309746013ac554571fbd180e1c8 | Amina Okonkwo     |  80075.00000000000000000000 | Bronze
+ 69adc1e107f7f7d035d7baf04342e1ca | Ngozi Okonkwo     |  78950.00000000000000000000 | Bronze
+ f340f1b1f65b6df5b5e3f94d95b11daf | Obinna Onyeka     |  77875.00000000000000000000 | Bronze
+ 68d30a9594728bc39aa24be94b319d21 | Sade Lawal        |  75550.00000000000000000000 | Bronze
+ 13fe9d84310e77f13a6d184dbf1232f3 | Fatima Afolabi    |  75450.00000000000000000000 | Bronze
+ 9a1158154dfa42caddbd0694a4e9bdc8 | Ngozi Akinde      |  75300.00000000000000000000 | Bronze
+ 28dd2c7955ce926456240b2ff0100bde | Fatima Musa       |  74000.00000000000000000000 | Bronze
+ 4e732ced3463d06de0ca9a15b6153677 | Segun Lawal       |  72650.00000000000000000000 | Bronze
+ 0f49c89d1e7298bb9930789c8ed59d48 | Fatima Fashola    |  71600.00000000000000000000 | Bronze
+ 03afdbd66e7929b125f8597834fa83a4 | Yusuf Afolabi     |  71275.00000000000000000000 | Bronze
+ 3636638817772e42b59d74cff571fbb3 | Sade Nwosu        |  71210.00000000000000000000 | Bronze
+ 6c9882bbac1c7093bd25041881277658 | Yusuf Musa        |  68500.00000000000000000000 | Bronze
+ 6512bd43d9caa6e02c990b0a82652dca | Halima Akinde     |  64000.00000000000000000000 | Bronze
+ 9fd81843ad7f202f26c1a174c7357585 | Blessing Adeleke  |  63600.00000000000000000000 | Bronze
+ 45fbc6d3e05ebd93369ce542e8f2322d | Ngozi Abubakar    |  61450.00000000000000000000 | Bronze
+ 274ad4786c3abca69fa097b85867d9a4 | Adebayo Adeleke   |  60375.00000000000000000000 | Bronze
+ 3644a684f98ea8fe223c713b77189a77 | Sade Salami       |  60000.00000000000000000000 | Bronze
+ c16a5320fa475530d9583c34fd356ef5 | Halima Okafor     |  59850.00000000000000000000 | Bronze
+ e4a6222cdb5b34375400904f03d8e6a5 | Emeka Okafor      |  57800.00000000000000000000 | Bronze
+ 3b8a614226a953a8cd9526fca6fe9ba5 | Ngozi Akinde      |  56100.00000000000000000000 | Bronze
+ 0266e33d3f546cb5436a10798e657d97 | Ngozi Abubakar    |  53940.00000000000000000000 | Bronze
+ 2b44928ae11fb9384c4cf38708677c48 | Yusuf Balogun     |  53225.00000000000000000000 | Bronze
+ 077e29b11be80ab57e1a2ecabb7da330 | Bola Musa         |  52500.00000000000000000000 | Bronze
+ 202cb962ac59075b964b07152d234b70 | Amina Musa        |  49800.00000000000000000000 | Bronze
+ 149e9677a5989fd342ae44213df68868 | Segun Ibekwe      |  49075.00000000000000000000 | Bronze
+ 0f28b5d49b3020afeecd95b4009adf4c | Funke Obi         |  48750.00000000000000000000 | Bronze
+ d1c38a09acc34845c6be3a127a5aacaf | Obinna Ibekwe     |  47650.00000000000000000000 | Bronze
+ ac627ab1ccbdb62ec96e702f07f6425b | Bola Salami       |  44250.00000000000000000000 | Bronze
+ 72b32a1f754ba1c09b3695e0cb6cde7f | Yusuf Eze         |  43400.00000000000000000000 | Bronze
+ 1ff1de774005f8da13f42943881c655f | Zainab Afolabi    |  33525.00000000000000000000 | Bronze
+ eb160de1de89d9058fcb0b968dbbbd68 | Obinna Adeleke    |  30000.00000000000000000000 | Bronze
+ a8baa56554f96369ab93e4f3bb068c22 | Zainab Akinde     |  29800.00000000000000000000 | Bronze
+ d645920e395fedad7bbbed0eca3fe2e0 | Sade Okafor       |  27025.00000000000000000000 | Bronze
+ c9e1074f5b3f9fc8ea15d152add07294 | Ngozi Salami      |  24000.00000000000000000000 | Bronze
+ bd4c9ab730f5513206b999ec0d90d1fb | Blessing Okafor   |  17640.00000000000000000000 | Bronze
+ 6c4b761a28b734fe93831e3fb400ce87 | Obinna Fashola    |  16800.00000000000000000000 | Bronze
+ a0a080f42e6f13b3a2df133f073095dd | Chioma Abubakar   |  14500.00000000000000000000 | Bronze
+ 92c8c96e4c37100777c7190b76d28233 | Kemi Onyeka       |   8200.00000000000000000000 | Bronze
+(298 rows)
+
+Q4: Every payment channel succeeds over 82% of the time, with Bank transfer(87.66%) and Pay on delivery(86.46%) performing highest
+ payment_method  | total_payments | successful_payments | success_rate_pct 
+-----------------+----------------+---------------------+------------------
+ bank_transfer   |            349 |                 277 |            87.66
+ pay_on_delivery |            313 |                 249 |            86.46
+ ussd            |            327 |                 247 |            84.01
+ wallet          |            307 |                 233 |            83.21
+ card            |            287 |                 216 |            82.76
+(5 rows)
+
+Q5: The early months were driven mostly by new customers, while returning customers became the main monthly driver after May.
+         month          | new_customers | returning_customers 
+------------------------+---------------+---------------------
+ 2026-01-01 00:00:00+00 |             7 |                   0
+ 2026-02-01 00:00:00+00 |            51 |                   3
+ 2026-03-01 00:00:00+00 |            36 |                  10
+ 2026-04-01 00:00:00+00 |            39 |                  33
+ 2026-05-01 00:00:00+00 |            32 |                  47
+ 2026-06-01 00:00:00+00 |            32 |                  65
+ 2026-07-01 00:00:00+00 |            30 |                  63
+ 2026-08-01 00:00:00+00 |            19 |                  94
+ 2026-09-01 00:00:00+00 |            21 |                  82
+ 2026-10-01 00:00:00+00 |            18 |                  96
+ 2026-11-01 00:00:00+00 |            13 |                  82
+(11 rows)
+

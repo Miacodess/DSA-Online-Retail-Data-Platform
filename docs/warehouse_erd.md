@@ -3,28 +3,29 @@ Grain
 
 One row in fact_order_items represents one product sold in one order line.
 
+```mermaid
 erDiagram
 
-    DIM_CUSTOMER ||--o{ FACT_ORDER_ITEMS : purchases
-    DIM_PRODUCT ||--o{ FACT_ORDER_ITEMS : sold
-    DIM_DATE ||--o{ FACT_ORDER_ITEMS : ordered_on
+    DIM_CUSTOMER ||--o{ FCT_ORDER_ITEMS : purchases
+    DIM_PRODUCTS ||--o{ FCT_ORDER_ITEMS : sold
+    DIM_DATES ||--o{ FCT_ORDER_ITEMS : ordered_on
+
+    FCT_ORDER_ITEMS ||--o{ FCT_PAYMENTS : order_id
 
     DIM_CUSTOMER {
-        int customer_key PK
-        bigint customer_id NK
+        string customer_key PK
+        bigint customer_id
         string first_name
         string last_name
         string email
-        string city
-        string state
-        string country
-        boolean is_active
+        string phone
         date signup_date
+        boolean is_active
     }
 
-    DIM_PRODUCT {
-        int product_key PK
-        bigint product_id NK
+    DIM_PRODUCTS {
+        string product_key PK
+        bigint product_id
         string sku
         string product_name
         string category_name
@@ -33,30 +34,44 @@ erDiagram
         boolean is_active
     }
 
-    DIM_DATE {
+    DIM_DATES {
         int date_key PK
         date full_date
-        int day
-        int month
         int year
+        int month
         string month_name
-        int quarter
+        int day
+        string day_of_week
+        boolean is_weekend
     }
 
-    FACT_ORDER_ITEMS {
+    FCT_ORDER_ITEMS {
         bigint order_item_id PK
         bigint order_id
-        int customer_key FK
-        int product_key FK
-        int date_key FK
+        string customer_key FK
+        string product_key FK
+        int order_date_key FK
+        string order_status
         int quantity
         numeric unit_price
         numeric discount_pct
-        numeric gross_revenue
-        numeric net_revenue
-        numeric profit
+        numeric line_amount
+        boolean has_invalid_quantity
+        boolean is_future_dated
     }
 
+    FCT_PAYMENTS {
+        bigint payment_id PK
+        bigint order_id
+        string payment_method
+        string payment_status
+        numeric amount
+        timestamptz paid_at
+        string transaction_ref
+        boolean is_placeholder_ref
+        timestamptz updated_at
+    }
+```
 Design Decision
 
 The transaction database is highly normalized for operational processing. A star schema was designed to simplify reporting and improve query performance.
