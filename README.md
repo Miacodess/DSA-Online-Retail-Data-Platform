@@ -1,105 +1,184 @@
-Retail Data Platform
-Project Overview
+# Online Retail Data Platform
 
-This project builds an end-to-end data platform for an online retail company.
+Data Engineering capstone project, Cohort 1, Group 23.
 
-The source system is a PostgreSQL database hosted on Supabase. Data is extracted from the transactional database, loaded into a warehouse staging layer, and transformed using dbt into a star schema optimized for analytics and reporting.
-Architecture
+This project builds a small data platform for an online shop. Data is copied from a read-only operational database into a warehouse with Airbyte Cloud, cleaned and reshaped into a star schema with dbt, and then used to answer five business questions in SQL.
 
-Source PostgreSQL Database (shop schema)
-        ↓
-Extract & Load Process
-        ↓
-Warehouse Staging Layer
-        ↓
-dbt Transformations
-        ↓
-Analytics Star Schema
-        ↓
-Business Reporting & Analysis
+## 1. Architecture
 
-Warehouse ERD
 
-See: docs/warehouse_erd.md
-Warehouse Model
-Fact Table
+flowchart LR
+    A["Source Postgres (Supabase, read-only)"] --> B["Airbyte Cloud"]
+    B --> C["Warehouse: staging schema (raw copies)"]
+    C --> D["dbt (clean, model, test)"]
+    D --> E["Warehouse: analytics schema (star schema)"]
+    E --> F["SQL analysis queries"]
 
-    fact_order_items
+| Stage | What happens |
+|---|---|
+| Source | The shop database (schema `shop`, 7 tables) on the instructor's Supabase project. Access is read-only through the session pooler. |
+| Extract and load | Airbyte Cloud copies the 7 tables into the `staging` schema of my own Supabase warehouse. |
+| Transform | dbt builds staging views, a customer map, a star schema, one seed and an incremental model in the `analytics` schema. |
+| Analysis | Five queries in `sql/analysis_queries.sql` run on the `analytics` tables. |
 
-Dimension Tables
+## 2. Tools and versions
 
-    dim_customer
-    dim_product
-    dim_date
+| Tool | Version or detail |
+|---|---|
+| OS | Ubuntu Linux |
+| Python | 3.12.3 |
+| dbt-core | 1.12.8 |
+| dbt-postgres adapter | 1.11.0 |
+| Extract and load | Airbyte Cloud (Postgres source and destination connectors) |
+| Warehouse | Supabase Postgres (session pooler, SSL required) |
+| Version control | Git and GitHub |
 
-Grain
+Exact Python package versions are pinned in `requirements.txt`.
 
-One row in fact_order_items represents a single product sold within an order.
-Design Decision
+## 3. Repository layout
 
-The analytics layer uses a star schema to simplify reporting and improve performance.
+| Path | Contents |
+|---|---|
+| `airbyte/` | Screenshots of the Airbyte connection settings, sync history and the failure demo |
+| `dbt_project/` | The dbt project: `models/staging`, `models/intermediate`, `models/marts`, `seeds`, and `profiles.yml` |
+| `docs/` | `data_quality.md`, `warehouse_erd.md` and the lineage graph screenshot |
+| `sql/` | Exploration queries, drill-downs and `analysis_queries.sql` |
+| `requirements.txt` | Pinned Python packages |
+| `.env.example` | Template of the environment variables (no real values) |
 
-Customer attributes are stored in a dedicated customer dimension, while product information is maintained in a product dimension. The fact table captures order-item transactions, enabling detailed analysis of revenue, profit, customer behavior, and product performance.
-Technology Stack
+`.env`, the virtual environment folder (`dsavenv/`) and dbt's `target/` and `logs/` folders are not committed.
 
-    PostgreSQL
-    Python
-    Pandas
-    SQLAlchemy
-    dbt
-    Git/GitHub
+## 4. Setup on a new machine
 
-Running the Project
-1. Activate Virtual Environment
+**Prerequisites:** Python 3.12 with `venv`, Git, and a Postgres client (`psql`) for checking connections. The `staging` schema must already be populated by the Airbyte connection (see section 5), because dbt reads from it.
 
-source .venv/bin/activate
+```bash
+git clone https://github.com/Miacodess/DSA-Online-Retail-Data-Platform.git
+cd DSA-Online-Retail-Data-Platform
+python3 -m venv dsavenv
+source dsavenv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+```
 
-2. Run the Data Pipeline
+Open `.env` and fill in the values. Keep each value in quotes, with no spaces around `=`:
 
-python src/main.py
+| Variable | Meaning |
+|---|---|
+| `SOURCE_DB_HOST`, `SOURCE_DB_PORT`, `SOURCE_DB_NAME`, `SOURCE_DB_USER`, `SOURCE_DB_PASSWORD` | Read-only source database (session pooler host, port 5432) |
+| `WAREHOUSE_DB_HOST`, `WAREHOUSE_DB_PORT`, `WAREHOUSE_DB_NAME`, `WAREHOUSE_DB_USER`, `WAREHOUSE_DB_PASSWORD` | The warehouse (session pooler host, port 5432, user `postgres.<project-ref>`) |
 
-3. Run dbt Models
+Then run dbt from the project folder:
 
-dbt run
+```bash
+cd dbt_project
+set -a; source ../.env; set +a
+dbt debug --profiles-dir .
+dbt seed --profiles-dir .
+dbt run --profiles-dir .
+dbt test --profiles-dir .
+```
 
-4. Run dbt Tests
+| Command | Expected result |
+|---|---|
+| `dbt debug` | `All checks passed!` |
+| `dbt seed` | `status_mapping` loaded (8 rows) |
+| `dbt run` | All models built, `ERROR=0` |
+| `dbt test` | All tests pass |
 
-dbt test
+`profiles.yml` contains no secrets. It reads the `WAREHOUSE_DB_*` variables from the environment, which is why `.env` is loaded first.
 
-5. Generate dbt Documentation
+## 5. Extract and load with Airbyte
 
-dbt docs generate
-dbt docs serve
+| Setting | Value |
+|---|---|
+| Connection | `Postgres_shop_source` to `Staging_warehouse` |
+| Destination schema | `staging` (Airbyte's default destination namespace) |
+| Connection security | Session pooler host, SSL mode `require` |
+| Replication frequency | Manual |
+| Full refresh, overwrite | `categories`, `products` (small tables) |
+| Incremental, append + deduped | `customers`, `addresses`, `orders`, `order_items`, `payments` |
+| Cursor field | `updated_at` |
+| Primary keys | The table's ID column (`customer_id`, `address_id`, `order_id`, `order_item_id`, `payment_id`) |
 
-Repository Structure
+**How duplicates are avoided.** Incremental tables only fetch rows whose `updated_at` is newer than the last sync. In deduped mode, a row that already exists (matched on its primary key) is replaced instead of added again, so re-running a sync never creates duplicate rows.
 
-retail-data-platform/
-├── README.md
-├── docs/
-│   └── warehouse_erd.md
-├── sql/
-│   └── analysis_queries.sql
-├── src/
-│   ├── extract.py
-│   ├── load.py
-│   └── main.py
-├── dbt_project/
-│   ├── models/
-│   ├── seeds/
-│   └── tests/
-└── logs/
+**Airbyte columns.** In dbt, the staging models drop Airbyte's internal columns and keep only `_airbyte_extracted_at`, renamed to `loaded_at`, so each row records when it was last pulled.
 
-SQL Analysis
+**Results of the two syncs.**
 
-Business analysis queries are located in:
+| Table | Rows after sync 1 | Rows after sync 2 | Records loaded in sync 2 |
+|---|---|---|---|
+| customers | 310 | 310 | 1 |
+| addresses | 465 | 465 | 1 |
+| categories | 8 | 8 | 8 (full refresh) |
+| products | 48 | 48 | 48 (full refresh) |
+| orders | 1500 | 1500 | 10 |
+| order_items | 3651 | 3651 | 15 |
+| payments | 1583 | 1583 | 10 |
 
-sql/analysis_queries.sql
+The second sync moved only a handful of rows in the incremental tables, and the row counts did not change, so the loaded rows were updates to existing rows (or boundary rows re-read), not new duplicates. Counts after sync 1 matched the source for the tables I checked (customers 310, orders 1500, order_items 3651).
 
-The analysis covers:
+**Failure demo.** After the warehouse password was changed without updating Airbyte, a sync failed with "Checking destination connection failed". The log showed Supabase's pooler blocking new connections after repeated authentication failures (a circuit breaker), and Airbyte's retry policy backed off between attempts before marking the job failed. Recovery: update the password in the Airbyte destination (and in `.env`), wait for the block to clear, then run the sync again. [confirm the exact steps you took] Screenshots are in `airbyte/`.
 
-    Monthly revenue trends
-    Top products by category
-    Customer lifetime value (CLV)
-    Payment success rates
-    New vs returning customers
+## 6. dbt project
 
+| Layer | Models | Rows |
+|---|---|---|
+| Staging (views) | `stg_addresses`, `stg_categories`, `stg_customers`, `stg_order_items`, `stg_orders`, `stg_payments`, `stg_products` | 465, 8, 310, 3651, 1500, 1583, 48 |
+| Seed | `status_mapping` (raw status to clean status) | 8 |
+| Intermediate (view) | `int_customer_map` | 310 |
+| Marts (tables) | `dim_customers`, `dim_products`, `dim_dates`, `fct_order_items` | 300, 48, 365, 3651 |
+| Incremental table | `fct_payments` | 1583 |
+
+**Incremental model.** `fct_payments` is incremental with `payment_id` as its unique key. A full refresh built all 1583 rows, and a following normal run inserted 0 rows because nothing was newer.
+
+**Tests.** Defined in `models/marts/_marts.yml` and `models/staging/_staging.yml`: `unique` and `not_null` on dimension keys, `unique` on fact IDs, `relationships` from the fact table to each dimension, and `accepted_values` on the cleaned order status. Run `dbt test` to execute them. Tests that would fail on data I deliberately kept (for example `not_null` on `email` or `transaction_ref`) are not used.
+
+**Lineage.** A screenshot of the lineage graph is in `docs/`.
+
+## 7. Data model
+
+**Grain of the fact table:** one row per order line, meaning one product bought in one order, identified by `order_item_id`.
+
+| Table | Role |
+|---|---|
+| `fct_order_items` | Fact: quantity, unit price, discount and the computed `line_amount` |
+| `dim_customers` | Dimension: one row per real customer (300) |
+| `dim_products` | Dimension: products with their category name (48) |
+| `dim_dates` | Dimension: one row per day of 2026 (365) |
+| `fct_payments` | Second fact: one row per payment |
+
+The full diagram is in `docs/warehouse_erd.md`. Order-level totals are deliberately not stored on order lines, because summing them would count each order once per line.
+
+## 8. Data quality
+
+A full report is in `docs/data_quality.md`. The main findings:
+
+| Finding | Handling |
+|---|---|
+| 10 customers entered twice (20 rows), splitting 79 orders across two IDs each | Copies are mapped to the original by lowercased email, so `dim_customers` has 300 people and the copies' orders point to the originals |
+| 137 orders with the status written as `Completed` or `COMPLETE` | A `status_mapping` seed maps every spelling to one of six clean statuses |
+| 15 orders with a total of 0 and no items, 1 negative total, 5 items with quantity -1, 6 orders dated in the future | Rows kept and flagged, and excluded from the analysis queries where relevant |
+| 85 pending payments with no reference, and one placeholder reference shared by 7 payments | Kept; the placeholder is flagged |
+| `postal_code` empty in all 465 addresses | Column dropped in `stg_addresses` |
+
+## 9. Analysis queries
+
+`sql/analysis_queries.sql` answers five questions on the `analytics` tables:
+
+1. Monthly revenue and the change from the previous month
+2. Top 5 products by revenue in each category
+3. Customer lifetime value and tier (thirds)
+4. Payment success rate by payment method
+5. New versus returning customers each month
+
+Definitions used: revenue excludes cancelled and refunded orders, future-dated orders and lines with an invalid quantity. The payment success rate is successful payments divided by successful plus failed (pending excluded). Customer tiers are the top, middle and bottom third by lifetime value.
+
+## 10. Assumptions and limitations
+
+- The database session time zone is UTC, so order dates are cast to dates in UTC.
+- The future-dated flag is evaluated when dbt runs, so it changes after the dates pass.
+- Duplicate customers are detected by matching email, so duplicates with a different or missing email would not be merged.
+- `fct_payments` is linked to `fct_order_items` by `order_id` only, with no enforced key.
+- Replication is manual, and the Airbyte trial is time-limited.

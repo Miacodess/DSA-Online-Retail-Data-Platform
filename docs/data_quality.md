@@ -4,19 +4,19 @@
 
 | ID    | Table       | What was found                                              | How it was found                          | Rows | Handling         |
 |-------|-------------|-------------------------------------------------------------|-------------------------------------------|------|------------------|
-| DQ-01 | customers   | 10 customers entered twice (IDs 301-310 copy 32-39, 41, 42) | group by lower(email), compared the pairs | 20   | [decide: A or B] |
-| DQ-02 | customers   | Emails containing capital letters                           | email <> lower(email)                     | 18   | [decide]         |
-| DQ-03 | customers   | First names in all capitals                                 | first_name = upper(first_name)            | 10   | [decide]         |
-| DQ-04 | customers   | Missing email (all true nulls)                              | null and blank test                       | 15   | [decide]         |
-| DQ-05 | customers   | Missing phone                                               | null and blank test                       | 12   | [decide]         |
-| DQ-06 | addresses   | postal_code empty for every row (all null)                  | count(postal_code) = 0                    | 465  | [decide]         |
-| DQ-07 | orders      | Total of 0, no items, status completed or shipped           | left join to order_items                  | 15   | [decide]         |
-| DQ-08 | orders      | Negative total (-5500) on order 300, matches its -1 item    | total against sum of items                | 1    | [decide]         |
-| DQ-09 | order_items | Quantity of -1 (items 742, 1491, 2224, 2961, 3689)          | quantity <= 0                             | 5    | [decide]         |
-| DQ-10 | orders      | Order dates in the future, all 13 Dec 2026 04:26:23         | order_date > now()                        | 6    | [decide]         |
-| DQ-11 | orders      | Status written as completed, Completed and COMPLETE         | group by status                           | 137  | [decide]         |
-| DQ-12 | payments    | Pending payments with no reference and no paid_at           | null test, group by status                | 85   | [decide]         |
-| DQ-13 | payments    | One reference shared by 7 payments on 7 different orders    | group by ref, having count > 1            | 7    | [decide]         |
+| DQ-01 | customers   | 10 customers entered twice (IDs 301-310 copy 32-39, 41, 42) | group by lower(email), compared the pairs | 20   | int_customer_map maps copies to originals by lowercased email; dim_customers keeps the 300 masters; copies' orders repointed to the originals |
+| DQ-02 | customers   | Emails containing capital letters                           | email <> lower(email)                     | 18   | lower(trim(email)) in stg_customers        |
+| DQ-03 | customers   | First names in all capitals                                 | first_name = upper(first_name)            | 10   | initcap(trim(first_name)) in stg_customers      |
+| DQ-04 | customers   | Missing email (all true nulls)                              | null and blank test                       | 15   | Rows kept; no not_null test on email; each is its own master in the map        |
+| DQ-05 | customers   | Missing phone                                               | null and blank test                       | 12   | Rows kept; blanks become null with nullif in stg_customers       |
+| DQ-06 | addresses   | postal_code empty for every row (all null)                  | count(postal_code) = 0                    | 465  | postal_code not selected in stg_addresses       |
+| DQ-07 | orders      | Total of 0, no items, status completed or shipped           | left join to order_items                  | 15   | Rows kept; flagged has_invalid_total in stg_orders; no lines, so no revenue         |
+| DQ-08 | orders      | Negative total (-5500) on order 300, matches its -1 item    | total against sum of items                | 1    | Row kept; flagged; its -1 line is excluded from revenue |
+| DQ-09 | order_items | Quantity of -1 (items 742, 1491, 2224, 2961, 3689)          | quantity <= 0                             | 5    | Rows kept; flagged has_invalid_quantity; excluded in the analysis queries      |
+| DQ-10 | orders      | Order dates in the future, all 13 Dec 2026 04:26:23         | order_date > now()                        | 6    | Rows kept; flagged is_future_dated (evaluated when dbt runs); excluded in the analysis queries      |
+| DQ-11 | orders      | Status written as completed, Completed and COMPLETE         | group by status                           | 137  | status_mapping seed maps every spelling to six clean statuses; accepted_values test     |
+| DQ-12 | payments    | Pending payments with no reference and no paid_at           | null test, group by status                | 85   | Rows kept (expected pending state); no not_null test on transaction_ref      |
+| DQ-13 | payments    | One reference shared by 7 payments on 7 different orders    | group by ref, having count > 1            | 7    | Rows kept; flagged is_placeholder_ref in stg_payments       |
 
 **Patterns noticed (a judgement, not a fact):** several problems fall at regular intervals (every 250th order is future-dated, every 300th order has a -1 item, every 100th order from 13 has a zero total). Order 1500 appears in both DQ-09 and DQ-10.
 
@@ -57,13 +57,22 @@ Counts did not change after sync 2, so the rows loaded were updates to existing 
 | 5-6 Dec | Exploration: profiling, orphan checks, text checks, drill-downs | 13 findings (section 1)                                |
 | 6 Dec   | Second sync                                                     | Small loads on incremental tables, counts unchanged    |
 | 6 Dec   | Fact table grain chosen                                         | One row per order line                                 |
+| 7 Dec   | dbt: sources, staging, customer map, marts, seed, incremental model    | Built and row counts checked                                               |
+| 7 Dec   | Tests added to staging and marts layers       | Done, tests passed                                                 |
+| 8 Dec   | Airbyte failure demo  | Done   
+| 8 Dec   | Lineage graph screenshot    | Done                                             |
+| 8 Dec   | FIve analysis on the analytics tables      |Done                                                 |
+| 9 Dec   | README and ERD | Done     
+                   
 
-## 5. Decisions and open items
+## 5. Decisions 
 
 | Item                                                                                        | Status                         |
 |---------------------------------------------------------------------------------------------|--------------------------------|
 | Fact grain                                                                                  | Chosen: one row per order line |
-| Duplicate customers (A keep all, B merge, C delete: ruled out, 33 orders would be orphaned) | Open                           |
-| Handling for each finding in section 1                                                      | Open                           |
-| Airbyte failure demo and recovery                                                           | Not done                       |
-| dbt: sources, staging, marts, tests, seed, incremental model                                | Not started                    |
+| Duplicate customers                                                                         | Merge copies into the original, matched on lowercase email
+| Bad rows                                                                                    | Kept and flagged               |
+| Revenue in the analysis queries                                                             | Excludes cancelled and refunded orders, future-dated orders and invalid quantities                      |
+| Payment success rate                                                                        | Successful divided by successful plus failed, pending excluded                |
+| Customer tiers                                                                              | NTILE on lifetime value|
+| Timezone                                                                                    | Database session time zone is UTC
