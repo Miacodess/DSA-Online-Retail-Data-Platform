@@ -5,19 +5,16 @@ One row in fact_order_items represents one product sold in one order line.
 
 One row in FCT_PAYMENTS represents a single payment transaction for an order.
 
-
 ```mermaid
 erDiagram
+    dim_customers ||--o{ fct_order_items : "customer_key"
+    dim_products ||--o{ fct_order_items : "product_key"
+    dim_dates ||--o{ fct_order_items : "order_date_key"
+    fct_order_items }o..o{ fct_payments : "shares order_id"
 
-    DIM_CUSTOMER ||--o{ FCT_ORDER_ITEMS : purchases
-    DIM_PRODUCTS ||--o{ FCT_ORDER_ITEMS : sold
-    DIM_DATES ||--o{ FCT_ORDER_ITEMS : ordered_on
-
-    FCT_ORDER_ITEMS ||--o{ FCT_PAYMENTS : order_id
-
-    DIM_CUSTOMER {
+    dim_customers {
         string customer_key PK
-        bigint customer_id
+        int customer_id
         string first_name
         string last_name
         string email
@@ -26,9 +23,9 @@ erDiagram
         boolean is_active
     }
 
-    DIM_PRODUCTS {
+    dim_products {
         string product_key PK
-        bigint product_id
+        int product_id
         string sku
         string product_name
         string category_name
@@ -37,7 +34,7 @@ erDiagram
         boolean is_active
     }
 
-    DIM_DATES {
+    dim_dates {
         int date_key PK
         date full_date
         int year
@@ -48,9 +45,9 @@ erDiagram
         boolean is_weekend
     }
 
-    FCT_ORDER_ITEMS {
-        bigint order_item_id PK
-        bigint order_id
+    fct_order_items {
+        int order_item_id PK
+        int order_id
         string customer_key FK
         string product_key FK
         int order_date_key FK
@@ -63,16 +60,17 @@ erDiagram
         boolean is_future_dated
     }
 
-    FCT_PAYMENTS {
-        bigint payment_id PK
-        bigint order_id
+    fct_payments {
+        int payment_id PK
+        int order_id
         string payment_method
         string payment_status
         numeric amount
-        timestamptz paid_at
+        timestamp paid_at
         string transaction_ref
         boolean is_placeholder_ref
-        timestamptz updated_at
+        timestamp created_at
+        timestamp updated_at
     }
 ```
 Design Decision
