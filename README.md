@@ -6,13 +6,14 @@ This project builds a small data platform for an online shop. Data is copied fro
 
 ## 1. Architecture
 
-
+```mermaid
 flowchart LR
     A["Source Postgres (Supabase, read-only)"] --> B["Airbyte Cloud"]
     B --> C["Warehouse: staging schema (raw copies)"]
     C --> D["dbt (clean, model, test)"]
     D --> E["Warehouse: analytics schema (star schema)"]
     E --> F["SQL analysis queries"]
+```
 
 | Stage | What happens |
 |---|---|
@@ -119,6 +120,8 @@ dbt test --profiles-dir .
 
 The second sync moved only a handful of rows in the incremental tables, and the row counts did not change, so the loaded rows were updates to existing rows (or boundary rows re-read), not new duplicates. Counts after sync 1 matched the source for the tables I checked (customers 310, orders 1500, order_items 3651).
 
+**Where to look if a sync fails.** Open the connection in Airbyte Cloud, go to the Timeline tab, and open the failed job to read its logs. The log names the attempt (for example "Attempt 2 of 2") and says whether the failure was in the source or the destination. The Status tab shows the state of each stream. Airbyte retries a failed attempt with a growing delay (the log in my demo showed a backoff starting at 10 seconds and capped at 30 minutes) and marks the job failed once the attempt limit is reached. Repeated attempts with a wrong password can also trigger Supabase's pooler circuit breaker, so wait before retrying after fixing credentials.
+
 **Failure demo.** After the warehouse password was changed without updating Airbyte, a sync failed with "Checking destination connection failed". The log showed Supabase's pooler blocking new connections after repeated authentication failures (a circuit breaker), and Airbyte's retry policy backed off between attempts before marking the job failed. Recovery: update the password in the Airbyte destination (and in `.env`), wait for the block to clear, then run the sync again. [confirm the exact steps you took] Screenshots are in `airbyte/`.
 
 ## 6. dbt project
@@ -149,7 +152,78 @@ The second sync moved only a handful of rows in the incremental tables, and the 
 | `dim_dates` | Dimension: one row per day of 2026 (365) |
 | `fct_payments` | Second fact: one row per payment |
 
-The full diagram is in `docs/warehouse_erd.md`. Order-level totals are deliberately not stored on order lines, because summing them would count each order once per line.
+Warehouse ERD (also saved in `docs/warehouse_erd.md`):
+
+```mermaid
+erDiagram
+    dim_customers ||--o{ fct_order_items : "customer_key"
+    dim_products ||--o{ fct_order_items : "product_key"
+    dim_dates ||--o{ fct_order_items : "order_date_key"
+    fct_order_items }o..o{ fct_payments : "shares order_id"
+
+    dim_customers {
+        string customer_key PK
+        int customer_id
+        string first_name
+        string last_name
+        string email
+        string phone
+        date signup_date
+        boolean is_active
+    }
+
+    dim_products {
+        string product_key PK
+        int product_id
+        string sku
+        string product_name
+        string category_name
+        numeric unit_price
+        numeric cost_price
+        boolean is_active
+    }
+
+    dim_dates {
+        int date_key PK
+        date full_date
+        int year
+        int month
+        string month_name
+        int day
+        string day_of_week
+        boolean is_weekend
+    }
+
+    fct_order_items {
+        int order_item_id PK
+        int order_id
+        string customer_key FK
+        string product_key FK
+        int order_date_key FK
+        string order_status
+        int quantity
+        numeric unit_price
+        numeric discount_pct
+        numeric line_amount
+        boolean has_invalid_quantity
+        boolean is_future_dated
+    }
+
+    fct_payments {
+        int payment_id PK
+        int order_id
+        string payment_method
+        string payment_status
+        numeric amount
+        timestamp paid_at
+        string transaction_ref
+        boolean is_placeholder_ref
+        timestamp created_at
+        timestamp updated_at
+    }
+```
+
+`fct_order_items` and `fct_payments` are linked through `order_id` only, so that relationship is logical and no key is enforced. Order-level totals are deliberately not stored on order lines, because summing them would count each order once per line.
 
 ## 8. Data quality
 
